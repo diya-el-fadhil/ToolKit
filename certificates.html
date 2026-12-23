@@ -189,7 +189,7 @@
   .item div { min-width:0; flex:1; } .item .nm { display:block; font-size:14px; font-weight:600; } .item small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .item.on { background:#f0ecfc; }
   .av { width:34px; height:34px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:700; font-size:14px; background:hsl(var(--h) 75% 90%); color:hsl(var(--h) 45% 32%); }
-  .topnav::before { content:""; position:absolute; top:-14px; bottom:-10px; left:-100vw; right:-100vw; z-index:-1; background:rgba(233,232,242,.82); backdrop-filter:blur(12px); opacity:0; transition:opacity .3s; }
+  .topnav::before { content:""; position:fixed; top:0; left:0; right:0; height:72px; z-index:-1; background:rgba(233,232,242,.82); backdrop-filter:blur(12px); opacity:0; transition:opacity .3s; }
   .topnav.scrolled::before { opacity:1; }
   .actions { display:flex; gap:12px; } .actions .btn { flex:1; width:auto; }
   .actions .btn.main { box-shadow:0 14px 30px -14px rgba(91,71,168,.9); }
@@ -211,6 +211,23 @@
   details { margin-top:16px; font-size:14px; } summary { cursor:pointer; color:var(--muted); }
   .lay { display:grid; grid-template-columns:96px 1fr 1fr; gap:8px 10px; align-items:center; margin-top:10px; font-size:13px; } input[type=range] { width:100%; accent-color:var(--pur); }
   .colors { display:flex; gap:20px; margin-top:12px; } .colors label { display:flex; align-items:center; gap:8px; margin:0; }
+  /* ===== compact top bar: icons on phones, the active page expands like a dynamic island ===== */
+  .ic { display:none; width:18px; height:18px; flex:none; }
+  .pill a, .topnav .cta { align-items:center; justify-content:center; }
+  @media (max-width:640px) {
+    .topnav { gap:8px; padding:0 14px; }
+    .topnav .brand img { width:38px; height:38px; }
+    .pill { padding:4px; gap:2px; }
+    .pill a { display:flex; gap:0; padding:9px; border-radius:999px; transition:background .3s, color .3s, padding .4s var(--ease), gap .4s var(--ease); }
+    .pill .ic { display:block; }
+    .pill .lb { max-width:0; opacity:0; overflow:hidden; white-space:nowrap; font-size:12px; font-weight:600; transition:max-width .45s var(--ease), opacity .3s; }
+    .pill a.on { padding:9px 13px 9px 11px; gap:7px; }
+    .pill a.on .lb { max-width:84px; opacity:1; }
+    .topnav .cta { display:grid; place-items:center; width:38px; height:38px; padding:0; border-radius:50%; }
+    .topnav .cta .ic { display:block; width:17px; height:17px; } .topnav .cta .lb2 { display:none; }
+    .hubnav .brand span { display:inline; font-size:16px; }
+  }
+  @media (max-width:900px) { .hero { overflow-x:clip; } }
 </style>
 </head>
 <body class="ready">
@@ -218,8 +235,8 @@
 <div id="prog"></div>
 <nav class="topnav" id="nav">
   <a class="brand" href="index.html"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MiA3MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGY3Y2VhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGMzYzllIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTgiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNNTIgMTkgMjEgMzJsMTEgNiA1IDEzeiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0zMiAzOCA1MiAxOSIgc3Ryb2tlPSIjNWI0N2E4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEzIDQ1aDEwTTEwIDUzaDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="><span>Bulk Certificates</span></a>
-  <div class="pill"><a href="index.html">← Tools</a><a href="#sec-certificate" class="on">Certificate</a><a href="#sec-recipients">Recipients</a><a href="#sec-send">Send</a></div>
-  <button class="cta" id="signout">Sign out</button>
+  <div class="pill"><a href="index.html" title="All tools" aria-label="All tools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="lb">← Tools</span></a><a href="#sec-certificate" class="on" title="Certificate" aria-label="Certificate"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg><span class="lb">Certificate</span></a><a href="#sec-recipients" title="Recipients" aria-label="Recipients"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20c0-2.6-1.5-4.6-3.8-5.5"/></svg><span class="lb">Recipients</span></a><a href="#sec-send" title="Send" aria-label="Send"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span class="lb">Send</span></a></div>
+  <button class="cta" id="signout" title="Sign out" aria-label="Sign out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span class="lb2">Sign out</span></button>
 </nav>
 <section class="hero" id="top">
   <div class="mark" aria-hidden="true">Certificates</div><div class="glow g1"></div><div class="glow g2"></div>
